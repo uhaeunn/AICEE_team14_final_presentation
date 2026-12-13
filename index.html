@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AICEE Team 14 · Seoul night-time heat island</title>
+<meta name="claude:search" content="Team 14's final presentation on predicting Seoul's night-time urban heat island from S-DoT sensors and satellite land cover, with a live interactive heat map built in after the map slide. Page through with arrow keys or the buttons.">
+<style>
+html,body{margin:0;height:100%;background:#111114;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;display:none;background:#FCFCFD}
+#stage>section.on{display:block}
+#stage img{display:block;width:1920px;height:1080px}
+.em{display:none;position:absolute;width:100px;height:100px;overflow:hidden;align-items:center;justify-content:center}
+html.apple .em{display:flex}
+.em b{position:absolute;width:800px;height:400px;background:#fff;border-radius:30px}
+.em i{position:relative;font-style:normal;font-size:74px;line-height:1;font-family:'Apple Color Emoji'}
+.hot{position:absolute;border-radius:41px;cursor:pointer}
+.hot:hover{box-shadow:0 0 0 4px rgba(217,45,32,.35)}
+#liveWrap{position:fixed;inset:0;display:none;background:#FCFCFD;flex-direction:column}
+#liveWrap.on{display:flex}
+#liveBar{display:flex;align-items:center;gap:14px;padding:10px 18px;font:600 16px system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#1A1A1F;border-bottom:1px solid #ECECEF}
+#liveBar span{color:#8B8F99;font-weight:500}
+#liveFrame{flex:1;border:0;width:100%}
+#nav{position:fixed;right:18px;bottom:16px;display:flex;gap:8px;align-items:center;font:600 15px system-ui,Arial,sans-serif;color:#fff;opacity:.15;transition:opacity .2s;z-index:10}
+#nav:hover,#nav.show{opacity:1}
+#nav button{font:inherit;min-width:44px;height:44px;border-radius:22px;border:0;background:#D92D20;color:#fff;cursor:pointer;padding:0 14px}
+#nav b{background:rgba(0,0,0,.55);padding:10px 14px;border-radius:22px}
+#liveWrap.on ~ #nav{opacity:1}
+</style></head><body>
+<div id="stage">
+<section><img src="slides/p-01.jpg" alt="Title: How hot is a neighborhood without a sensor? AICEE Team 14" width="1920" height="1080" decoding="async"><div class="em" style="left:173px;top:790px;background:#FCF4F2"><i>👩🏻‍💻</i></div><div class="em" style="left:351px;top:790px;background:#FCF4F2"><i>👩🏻‍💼</i></div><div class="em" style="left:532px;top:790px;background:#FCF4F2"><i>👩🏻‍🏫</i></div><div class="em" style="left:715px;top:790px;background:#FCF4F2"><i>🧑🏻‍💻</i></div></section>
+<section><img src="slides/p-02.jpg" alt="Research question: 960 S-DoT sensors across Seoul&#x27;s 25 districts" width="1920" height="1080" decoding="async"><div class="em" style="left:172px;top:474px;width:94px;height:94px;background:#F5F5F7"><b style="left:60px;top:15px"></b><i>👩🏻‍💻</i></div><div class="em" style="left:245px;top:633px;width:94px;height:94px;background:#F5F5F7"><b style="left:53px;top:10px"></b><i>🧑🏻‍🔧</i></div><div class="em" style="left:1013px;top:474px;width:94px;height:94px;background:#F5F5F7"><b style="left:63px;top:15px"></b><i>👩🏻‍🏫</i></div><div class="em" style="left:1054px;top:633px;width:94px;height:94px;background:#F5F5F7"><b style="left:54px;top:10px"></b><i>🧑🏻‍💻</i></div></section>
+<section><img src="slides/p-03.jpg" alt="Prior work: Hong 2025, Aida 2025, Lee and Lee 2026 versus our district hold-out" width="1920" height="1080" decoding="async"><div class="em" style="left:1681px;top:113px;width:144px;height:144px;border-radius:50%;background:#FAD8D6"><i>👩🏻‍💻</i></div></section>
+<section><img src="slides/p-04.jpg" alt="Data: target, three land-cover inputs, split by district" width="1920" height="1080" decoding="async"><div class="em" style="left:1681px;top:113px;width:144px;height:144px;border-radius:50%;background:#F4D2D2"><i>👩🏻‍💻</i></div></section>
+<section><img src="slides/p-05.jpg" alt="Step 1: linear models work at night, not by day" width="1920" height="1080" decoding="async"><div class="em" style="left:1681px;top:113px;width:144px;height:144px;border-radius:50%;background:#FAD8D6"><i>🧑🏻‍💻</i></div></section>
+<section><img src="slides/p-06.jpg" alt="Failure cases by day: white wall and AC units" width="1920" height="1080" decoding="async"><div class="em" style="left:1681px;top:113px;width:144px;height:144px;border-radius:50%;background:#F4D2D2"><i>🧑🏻‍💻</i></div></section>
+<section><img src="slides/p-07.jpg" alt="Failure cases at night: hot alleys and a cool hillside" width="1920" height="1080" decoding="async"><div class="em" style="left:1681px;top:113px;width:144px;height:144px;border-radius:50%;background:#FAD8D6"><i>🧑🏻‍💻</i></div></section>
+<section><img src="slides/p-08.jpg" alt="Step 2: we let the data choose the model settings" width="1920" height="1080" decoding="async"><div class="em" style="left:1649px;top:114px;width:144px;height:144px;border-radius:50%;background:#F4D2D2"><i>👩🏻‍💼</i></div></section>
+<section><img src="slides/p-09.jpg" alt="Journey map: the bottleneck is the input, not the model" width="1920" height="1080" decoding="async"><div class="em" style="left:1681px;top:813px;width:144px;height:144px;border-radius:50%;background:#FAD8D6"><i>👩🏻‍💼</i></div></section>
+<section><img src="slides/p-10.jpg" alt="Step 3: CNN and regression kriging" width="1920" height="1080" decoding="async"><div class="em" style="left:1649px;top:114px;width:144px;height:144px;border-radius:50%;background:#F4D2D2"><i>👩🏻‍💼</i></div></section>
+<section><img src="slides/p-11.jpg" alt="Heat map demo: Seoul&#x27;s night-time heat island from 960 sensors" width="1920" height="1080" decoding="async"><a href="#live" data-live-link class="hot" style="left:1060px;top:715px;width:370px;height:82px" aria-label="Open the live map"></a><div class="em" style="left:1649px;top:114px;width:144px;height:144px;border-radius:50%;background:#FAD8D6"><i>👩🏻‍💼</i></div></section>
+<section data-live></section>
+<section><img src="slides/p-12.jpg" alt="Final test on 5 unseen districts" width="1920" height="1080" decoding="async"><div class="em" style="left:1649px;top:114px;width:144px;height:144px;border-radius:50%;background:#F4D2D2"><i>👩🏻‍🏫</i></div></section>
+<section><img src="slides/p-13.jpg" alt="Post hoc: why kriging lost its CV lead in Gangdong" width="1920" height="1080" decoding="async"><div class="em" style="left:1649px;top:114px;width:144px;height:144px;border-radius:50%;background:#FAD8D6"><i>👩🏻‍🏫</i></div></section>
+<section><img src="slides/p-14.jpg" alt="Insight and engineering meaning" width="1920" height="1080" decoding="async"><div class="em" style="left:1649px;top:114px;width:144px;height:144px;border-radius:50%;background:#F4D2D2"><i>👩🏻‍🏫</i></div></section>
+<section><img src="slides/p-15.jpg" alt="Limits and conclusion" width="1920" height="1080" decoding="async"><div class="em" style="left:1681px;top:813px;width:144px;height:144px;border-radius:50%;background:#FAD8D6"><i>👩🏻‍🏫</i></div></section>
+<section><img src="slides/p-16.jpg" alt="Team workflow: Notion, Drive, GitHub" width="1920" height="1080" decoding="async"></section>
+<section><img src="slides/p-17.jpg" alt="Appendix A1: hyperparameters" width="1920" height="1080" decoding="async"></section>
+<section><img src="slides/p-18.jpg" alt="Appendix A2: key code" width="1920" height="1080" decoding="async"></section>
+<section><img src="slides/p-19.jpg" alt="Appendix A3: more street views" width="1920" height="1080" decoding="async"></section>
+</div>
+<div id="liveWrap"><div id="liveBar">Seoul night-time heat island · live map <span>drag to pan · scroll to zoom · hover a cell · ‹ › to move on</span></div><iframe id="liveFrame" title="Live heat map of Seoul" src="about:blank"></iframe></div>
+<div id="nav"><button id="prev" aria-label="Previous slide">‹</button><b id="count"></b><button id="next" aria-label="Next slide">›</button><button id="fs" aria-label="Full screen">⛶</button></div>
+<script>
+if(/Mac|iPhone|iPad|iPod/.test(navigator.platform||'')||/Mac OS X|iPhone|iPad/.test(navigator.userAgent))document.documentElement.classList.add('apple');
+{
+const st=document.getElementById('stage'),ss=[...st.children],lw=document.getElementById('liveWrap'),lf=document.getElementById('liveFrame');
+const liveIdx=ss.findIndex(s=>s.hasAttribute('data-live'));
+let n=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(${-960*k}px,${-540*k}px) scale(${k})`;}
+function loadMap(){if(lf.src.indexOf('map.html')<0)lf.src='map.html';}
+function go(i){n=Math.max(0,Math.min(ss.length-1,i));ss.forEach((s,j)=>s.classList.toggle('on',j===n));
+ const live=n===liveIdx;lw.classList.toggle('on',live);if(live)loadMap();
+ document.getElementById('count').textContent=(n+1)+' / '+ss.length;history.replaceState(null,'','#'+(n+1));}
+addEventListener('resize',fit);fit();
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(n+1);}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(n-1);}else if(e.key==='Home')go(0);else if(e.key==='End')go(ss.length-1);else if(e.key==='f')fs();});
+document.getElementById('next').onclick=()=>go(n+1);document.getElementById('prev').onclick=()=>go(n-1);
+function fs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}catch(e){}}
+document.getElementById('fs').onclick=fs;
+st.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hasAttribute('data-live-link')){e.preventDefault();go(liveIdx);return;}go(n+(e.clientX<innerWidth*0.25?-1:1));});
+let t;addEventListener('mousemove',()=>{const v=document.getElementById('nav');v.classList.add('show');clearTimeout(t);t=setTimeout(()=>v.classList.remove('show'),1800);});
+const h=parseInt(location.hash.slice(1),10);go(h>0?h-1:0);
+setTimeout(loadMap,4000);
+}
+</script></body></html>
